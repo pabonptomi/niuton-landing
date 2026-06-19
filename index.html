@@ -26,16 +26,8 @@
     content="niuton. | ciberseguridad y take out. Guías de bolsillo rápidas sobre privacidad digital, hardening de navegadores, seguridad Wi-Fi y soberanía tecnológica.">
   <meta property="twitter:image" content="https://niuton.com.ar/assets/logo.png">
 
-  <!-- Marcado estructurado JSON-LD para SEO -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "niuton.",
-    "url": "https://niuton.com.ar/",
-    "description": "niuton. ciberseguridad y take out. Guías de bolsillo rápidas sobre privacidad digital, hardening de navegadores, seguridad Wi-Fi y soberanía tecnológica."
-  }
-  </script>
+  <!-- CSP Strict Security Meta Tag -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; form-action 'none';">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,1540 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <style>
-    /* VARIABLES DE DISEÑO (SISTEMA DE DISEÑO PREMIUM) */
-    :root {
-      --bg-page: #0b0f19;
-      /* Deep space dark navy background */
-      --bg-card: rgba(20, 26, 42, 0.6);
-      /* Glassmorphism slate card background */
-      --bg-card-solid: #141a2a;
-      /* Solid slate for modales and components */
-      --text-main: #f7f9fa;
-      /* White/silver main text */
-      --text-muted: #94a3b8;
-      /* Gray-blue muted text for description */
-      --color-primary: #3b82f6;
-      /* Brighter primary cyan-blue */
-      --color-primary-hover: #60a5fa;
-      --color-primary-soft: rgba(59, 130, 246, 0.1);
-      /* Transparent primary background */
-      --font-headings: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
-      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
-      --shadow-lg: 0 20px 25px -5px rgba(59, 130, 246, 0.15), 0 10px 10px -5px rgba(59, 130, 246, 0.05);
-      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      --border-radius-lg: 18px;
-      --border-radius-md: 12px;
-    }
-
-    /* ESTILOS GLOBALES Y RESET */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-page);
-      /* Patrón de fondo ultra sutil y minimalista de pequeñas estrellas y destellos vectoriales dispersos */
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M20 15 L22 17 L20 19 L18 17 Z' fill='%233b82f6' opacity='0.15'/%3E%3Cpath d='M100 85 L102 87 L100 89 L98 87 Z' fill='%233b82f6' opacity='0.15'/%3E%3Ccircle cx='60' cy='30' r='1.2' fill='%23ffffff' opacity='0.2'/%3E%3Ccircle cx='130' cy='110' r='1.2' fill='%23ffffff' opacity='0.2'/%3E%3Ccircle cx='15' cy='120' r='1.8' fill='%233b82f6' opacity='0.15'/%3E%3Ccircle cx='145' cy='25' r='1.8' fill='%233b82f6' opacity='0.15'/%3E%3Cpath d='M75 140 L76 141 L75 142 L74 141 Z' fill='%233b82f6' opacity='0.18'/%3E%3C/svg%3E");
-      color: var(--text-main);
-      font-family: var(--font-body);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4 {
-      font-family: var(--font-headings);
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* CONTENEDOR PRINCIPAL */
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* BOTONES */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-family: var(--font-headings);
-      font-weight: 600;
-      font-size: 1rem;
-      padding: 14px 28px;
-      border-radius: 50px;
-      transition: var(--transition-smooth);
-      cursor: pointer;
-      border: none;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* ESTILOS DE ENFOQUE ACCESIBLE (KEYBOARD ACCESSIBILITY) */
-    a:focus-visible,
-    button:focus-visible,
-    .pain-card:focus-visible,
-    .service-card:focus-visible {
-      outline: 3px solid var(--color-primary);
-      outline-offset: 4px;
-    }
-
-    .pain-card:focus-visible,
-    .service-card:focus-visible {
-      border-radius: var(--border-radius-lg);
-      transform: translateY(-4px);
-      border-color: rgba(66, 153, 225, 0.4);
-      box-shadow: 0 20px 40px rgba(66, 153, 225, 0.08), 0 0 15px rgba(66, 153, 225, 0.12);
-    }
-
-    .pain-card:focus-visible .pain-icon-wrapper {
-      background-color: var(--color-primary-soft);
-      transform: scale(1.1) rotate(5deg);
-    }
-
-    .service-card:focus-visible .service-card-icon {
-      background-color: var(--color-primary);
-      color: #ffffff;
-    }
-
-    .service-card:focus-visible .rocket-indicator {
-      opacity: 1;
-      transform: translate(0, 0) rotate(45deg);
-      animation: rocketJiggle 0.4s ease-out forwards;
-    }
-
-    .btn-primary {
-      background-color: var(--color-primary);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(43, 108, 176, 0.3);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--color-primary-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(43, 108, 176, 0.4);
-    }
-
-    .btn-hero {
-      background-color: var(--color-primary);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(43, 108, 176, 0.3);
-      font-size: 1.1rem;
-      padding: 16px 36px;
-    }
-
-    .btn-hero:hover {
-      background-color: var(--color-primary-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(43, 108, 176, 0.45);
-    }
-
-    /* Animación de pulso continuo en el botón principal */
-    .btn-pulse {
-      animation: buttonPulse 3s infinite;
-    }
-
-    @keyframes buttonPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(43, 108, 176, 0.7), 0 8px 20px rgba(43, 108, 176, 0.3);
-      }
-
-      70% {
-        box-shadow: 0 0 0 15px rgba(43, 108, 176, 0), 0 8px 20px rgba(43, 108, 176, 0.3);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(43, 108, 176, 0), 0 8px 20px rgba(43, 108, 176, 0.3);
-      }
-    }
-
-    /* EFECTO ROCKET EN BOTONES Y TARJETAS (MICRO-INTERACTIVIDAD) */
-    .rocket-hover-trigger {
-      position: relative;
-    }
-
-    /* Contenedor del cohetito */
-    .rocket-indicator {
-      display: inline-flex;
-      position: absolute;
-      opacity: 0;
-      width: 24px;
-      height: 24px;
-      transition: var(--transition-smooth);
-      pointer-events: none;
-    }
-
-    /* Posicionamiento y animación en el botón principal */
-    .btn-hero .rocket-indicator {
-      right: 20px;
-      top: 50%;
-      transform: translateY(-50%) translate(-20px, 20px) rotate(45deg);
-    }
-
-    .btn-hero:hover .rocket-indicator {
-      opacity: 1;
-      transform: translateY(-50%) translate(0, 0) rotate(45deg);
-    }
-
-    /* 1. HEADER */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(247, 249, 250, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(43, 108, 176, 0.08);
-      padding: 16px 0;
-      transition: var(--transition-smooth);
-    }
-
-    .header-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--color-primary);
-      font-family: var(--font-headings);
-      letter-spacing: -0.5px;
-    }
-
-    .logo-icon {
-      width: 40px;
-      height: 40px;
-      transition: var(--transition-smooth);
-    }
-
-    .logo:hover .logo-icon {
-      transform: scale(1.1) rotate(-5deg);
-    }
-
-    /* Menú de navegación en Header */
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    .header-menu {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .header-menu a {
-      font-family: var(--font-headings);
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      position: relative;
-      padding: 4px 0;
-      transition: var(--transition-smooth);
-    }
-
-    .header-menu a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background-color: var(--color-primary);
-      transition: var(--transition-smooth);
-    }
-
-    .header-menu a:hover {
-      color: var(--color-primary);
-    }
-
-    .header-menu a:hover::after {
-      width: 100%;
-    }
-
-    .header-btn {
-      font-size: 0.95rem;
-      padding: 10px 20px;
-    }
-
-    /* BOTÓN IR ARRIBA */
-    .back-to-top {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background-color: var(--color-primary);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 4px 14px rgba(43, 108, 176, 0.3);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 99;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(20px);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .back-to-top:hover {
-      background-color: var(--color-primary-hover);
-      transform: translateY(-5px);
-      box-shadow: 0 8px 22px rgba(43, 108, 176, 0.45);
-    }
-
-    .back-to-top svg {
-      width: 24px;
-      height: 24px;
-      transition: var(--transition-smooth);
-    }
-
-    .back-to-top:hover svg {
-      transform: translateY(-4px);
-    }
-
-    /* 2. HERO SECTION */
-    .hero {
-      padding: 80px 0 100px;
-      position: relative;
-    }
-
-    /* Elementos decorativos del espacio en la Hero */
-    .hero-space-glow {
-      position: absolute;
-      top: 10%;
-      right: 5%;
-      width: 350px;
-      height: 350px;
-      background: radial-gradient(circle, rgba(99, 179, 237, 0.15) 0%, rgba(247, 249, 250, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      /* Cambiado a 1fr 1fr para mayor equilibrio con el astronauta ampliado */
-      align-items: center;
-      gap: 48px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-content {
-      max-width: 600px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: var(--color-primary-soft);
-      color: var(--color-primary);
-      font-family: var(--font-headings);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 16px;
-      border-radius: 50px;
-      margin-bottom: 24px;
-      border: 1px solid rgba(43, 108, 176, 0.12);
-    }
-
-    .hero-title {
-      font-size: 3.2rem;
-      line-height: 1.15;
-      margin-bottom: 20px;
-      letter-spacing: -1px;
-    }
-
-    .hero-title span {
-      color: var(--color-primary);
-      position: relative;
-      display: inline-block;
-    }
-
-    .hero-title span::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 6px;
-      width: 100%;
-      height: 8px;
-      background: rgba(99, 179, 237, 0.2);
-      z-index: -1;
-      border-radius: 4px;
-    }
-
-    .hero-subtitle {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      margin-bottom: 36px;
-      max-width: 540px;
-    }
-
-    .hero-cta-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .hero-cta-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Ilustración del Astronauta SVG */
-    .hero-illustration {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      width: 100%;
-    }
-
-    .astronaut-container {
-      width: 100%;
-      max-width: 513px;
-      /* Incrementado un 35% (de 380px a 513px) para mayor peso visual */
-      position: relative;
-      animation: floatAstronaut 6s ease-in-out infinite;
-      cursor: grab;
-      transition: var(--transition-smooth);
-    }
-
-    .astronaut-container:active {
-      cursor: grabbing;
-      transform: scale(0.95);
-    }
-
-    /* Animación infinita de flotación */
-    @keyframes floatAstronaut {
-      0% {
-        transform: translateY(0px) rotate(0deg);
-      }
-
-      50% {
-        transform: translateY(-20px) rotate(2deg);
-      }
-
-      100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-    }
-
-    /* Elementos de estrellas titilantes detrás de astronauta */
-    .star {
-      position: absolute;
-      fill: var(--color-primary);
-      opacity: 0.3;
-      animation: twinkle 3s infinite ease-in-out;
-    }
-
-    .star-1 {
-      top: 10%;
-      left: 10%;
-      animation-delay: 0s;
-    }
-
-    .star-2 {
-      top: 35%;
-      right: 5%;
-      animation-delay: 1s;
-      width: 12px;
-    }
-
-    .star-3 {
-      bottom: 15%;
-      left: 15%;
-      animation-delay: 2s;
-      width: 8px;
-    }
-
-    @keyframes twinkle {
-
-      0%,
-      100% {
-        opacity: 0.2;
-        transform: scale(0.8);
-      }
-
-      50% {
-        opacity: 0.8;
-        transform: scale(1.2);
-      }
-    }
-
-    /* 3. SECCIÓN PREGUNTAS EMPÁTICAS */
-    .pain-points {
-      padding: 80px 0;
-      background-color: #0d1321;
-      border-top: 1px solid rgba(59, 130, 246, 0.08);
-      border-bottom: 1px solid rgba(59, 130, 246, 0.08);
-      position: relative;
-      /* Ajuste para posicionar la constelación de fondo */
-      overflow: hidden;
-    }
-
-    /* Constelación de fondo conectando las tarjetas de dolor */
-    .pain-points-bg-constellation {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 1200px;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .pain-points-bg-constellation svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .pain-points .container {
-      position: relative;
-      z-index: 1;
-      /* Mostrar contenido por encima de la constelación */
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 56px;
-    }
-
-    .section-tag {
-      color: var(--color-primary);
-      font-family: var(--font-headings);
-      font-weight: 700;
-      text-transform: uppercase;
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .section-title {
-      font-size: 2.25rem;
-      letter-spacing: -0.5px;
-      margin-bottom: 16px;
-    }
-
-    .section-subtitle {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-    }
-
-    .pain-points-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-    }
-
-    .pain-card {
-      background-color: rgba(20, 26, 42, 0.4);
-      border: 1px solid rgba(59, 130, 246, 0.08);
-      border-radius: var(--border-radius-lg);
-      padding: 36px;
-      transition: var(--transition-smooth);
-      position: relative;
-    }
-
-    /* Hover interactivo con destello azul tecnológico suave en bordes */
-    .pain-card:hover {
-      transform: translateY(-6px);
-      background-color: rgba(20, 26, 42, 0.8);
-      border-color: rgba(59, 130, 246, 0.3);
-      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.08), 0 0 15px rgba(59, 130, 246, 0.12);
-    }
-
-    .pain-icon-wrapper {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--border-radius-md);
-      background-color: var(--bg-card);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
-      color: var(--color-primary);
-      transition: var(--transition-smooth);
-    }
-
-    .pain-card:hover .pain-icon-wrapper {
-      background-color: var(--color-primary-soft);
-      transform: scale(1.1) rotate(5deg);
-    }
-
-    .pain-question {
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-
-    .pain-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* 4. CATÁLOGO DE SERVICIOS (JERARQUÍA VISUAL) */
-    .services-section {
-      padding: 100px 0;
-      position: relative;
-    }
-
-    /* Fondo espacial sutil para servicios */
-    .services-space-glow {
-      position: absolute;
-      bottom: 10%;
-      left: -5%;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(99, 179, 237, 0.1) 0%, rgba(247, 249, 250, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .services-branches-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .service-branch {
-      background-color: transparent;
-      position: relative;
-      /* Asegura posicionamiento de la marca de agua */
-      z-index: 1;
-    }
-
-    /* Marcas de agua SVG de fondo en las dos ramas */
-    .service-branch-watermark {
-      position: absolute;
-      top: 55%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 90%;
-      max-width: 320px;
-      height: auto;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.04;
-      /* Color ultra suave y traslúcido */
-      color: var(--color-primary);
-      transition: var(--transition-smooth);
-    }
-
-    .service-branch:hover .service-branch-watermark {
-      opacity: 0.07;
-      transform: translate(-50%, -52%) scale(1.03);
-    }
-
-    .service-branch-watermark svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .branch-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 32px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid rgba(43, 108, 176, 0.08);
-    }
-
-    .branch-icon {
-      width: 32px;
-      height: 32px;
-      color: var(--color-primary);
-    }
-
-    .branch-title {
-      font-size: 1.6rem;
-      letter-spacing: -0.5px;
-    }
-
-    .branch-badge {
-      font-size: 0.75rem;
-      background-color: var(--color-primary-soft);
-      color: var(--color-primary);
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-family: var(--font-headings);
-      font-weight: 700;
-      margin-left: auto;
-    }
-
-    .services-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* Tarjetas de servicios */
-    .service-card {
-      background-color: rgba(20, 26, 42, 0.4);
-      border: 1px solid rgba(59, 130, 246, 0.08);
-      border-radius: var(--border-radius-lg);
-      padding: 30px;
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition-smooth);
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(8px);
-      cursor: pointer;
-    }
-
-    /* Hover interactivo con destello azul tecnológico suave en bordes */
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(59, 130, 246, 0.3);
-      background-color: rgba(20, 26, 42, 0.7);
-      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.08), 0 0 15px rgba(59, 130, 246, 0.12);
-    }
-
-    .service-card-layout {
-      display: flex;
-      gap: 20px;
-    }
-
-    .service-card-icon {
-      flex-shrink: 0;
-      width: 48px;
-      height: 48px;
-      background-color: var(--bg-page);
-      border-radius: var(--border-radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--color-primary);
-      transition: var(--transition-smooth);
-    }
-
-    .service-card:hover .service-card-icon {
-      background-color: var(--color-primary);
-      color: #ffffff;
-    }
-
-    .service-card-content {
-      flex-grow: 1;
-      padding-right: 20px;
-      /* Espacio para el cohete de hover */
-    }
-
-    .service-card-title {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .service-card-desc {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    /* Mini Navecita de Hover en Tarjetas */
-    .service-card .rocket-indicator {
-      bottom: 20px;
-      right: 20px;
-      transform: translate(-15px, 15px) rotate(45deg);
-      color: var(--color-primary);
-    }
-
-    .service-card:hover .rocket-indicator {
-      opacity: 1;
-      transform: translate(0, 0) rotate(45deg);
-      animation: rocketJiggle 0.4s ease-out forwards;
-    }
-
-    @keyframes rocketJiggle {
-      0% {
-        transform: translate(-15px, 15px) rotate(45deg);
-        opacity: 0;
-      }
-
-      70% {
-        transform: translate(2px, -2px) rotate(45deg);
-        opacity: 1;
-      }
-
-      100% {
-        transform: translate(0, 0) rotate(45deg);
-        opacity: 1;
-      }
-    }
-
-    /* 5. FILOSOFÍA DE TRANSPARENCIA */
-    .philosophy {
-      padding: 60px 0;
-      position: relative;
-    }
-
-    .philosophy-box {
-      background-color: rgba(59, 130, 246, 0.05);
-      border: 1px solid rgba(59, 130, 246, 0.2);
-      border-radius: 24px;
-      padding: 48px;
-      display: grid;
-      grid-template-columns: 0.8fr 1.2fr;
-      align-items: center;
-      gap: 40px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Decoraciones visuales de fondo de la filosofía */
-    .philosophy-glow {
-      position: absolute;
-      top: -50px;
-      left: -50px;
-      width: 150px;
-      height: 150px;
-      background: rgba(59, 130, 246, 0.15);
-      filter: blur(40px);
-      border-radius: 50%;
-    }
-
-    .philosophy-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-headings);
-      font-weight: 700;
-      color: var(--color-primary);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-      background-color: #141a2a;
-      border: 1px solid rgba(59, 130, 246, 0.2);
-      padding: 6px 14px;
-      border-radius: 50px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .philosophy-headline {
-      font-size: 2rem;
-      line-height: 1.25;
-      letter-spacing: -0.5px;
-    }
-
-    .philosophy-content {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .philosophy-text {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
-
-    .philosophy-points {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .philosophy-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.95rem;
-      color: var(--text-main);
-    }
-
-    .philosophy-item-check {
-      color: var(--color-primary);
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-
-    /* 6. FOOTER */
-    .footer {
-      background-color: #070a13;
-      border-top: 1px solid rgba(59, 130, 246, 0.08);
-      padding: 80px 0 40px;
-    }
-
-    .footer-cta {
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 60px;
-    }
-
-    .footer-cta-title {
-      font-size: 2.2rem;
-      margin-bottom: 16px;
-      letter-spacing: -0.5px;
-    }
-
-    .footer-cta-desc {
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      font-size: 1.1rem;
-    }
-
-    /* Cobertura local tags */
-    .footer-coverage {
-      border-top: 1px solid rgba(0, 0, 0, 0.05);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      padding: 40px 0;
-      margin-bottom: 40px;
-      text-align: center;
-    }
-
-    .coverage-title {
-      font-size: 1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 20px;
-      color: var(--text-muted);
-    }
-
-    .coverage-tags {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .coverage-tag {
-      background-color: var(--bg-page);
-      border: 1px solid rgba(0, 0, 0, 0.03);
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      transition: var(--transition-smooth);
-    }
-
-    .coverage-tag:hover {
-      background-color: var(--color-primary-soft);
-      border-color: rgba(43, 108, 176, 0.15);
-      color: var(--color-primary);
-      transform: translateY(-2px);
-    }
-
-    /* Disclaimer de privacidad */
-    .footer-privacy-box {
-      max-width: 800px;
-      margin: 0 auto 40px;
-      text-align: center;
-      background-color: #0b0f19;
-      border-radius: var(--border-radius-md);
-      padding: 24px;
-      border: 1px dashed rgba(59, 130, 246, 0.2);
-    }
-
-    .privacy-title {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--color-primary);
-      margin-bottom: 8px;
-    }
-
-    .privacy-text {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Copyright & Bottom Info */
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .footer-copyright {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-    }
-
-    .footer-links a:hover {
-      color: var(--color-primary);
-    }
-
-    /* PARTÍCULAS ESPACIALES FLOTANTES EN MÁRGENES */
-    .floating-particle {
-      position: absolute;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0.15;
-      color: var(--color-primary);
-      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    /* Interacción suave con partículas flotantes */
-    .floating-particle:hover {
-      opacity: 0.6;
-      transform: scale(1.3) rotate(15deg);
-    }
-
-    /* Animaciones de partículas para dar dinamismo */
-    .particle-drift-y {
-      animation: particleDriftY 7s ease-in-out infinite alternate;
-    }
-
-    .particle-drift-x {
-      animation: particleDriftX 8s ease-in-out infinite alternate;
-    }
-
-    .particle-pulse {
-      animation: particlePulse 4s ease-in-out infinite alternate;
-    }
-
-    .particle-spin {
-      animation: particleSpin 20s linear infinite;
-    }
-
-    @keyframes particleDriftY {
-      0% {
-        transform: translateY(0);
-      }
-
-      100% {
-        transform: translateY(-20px);
-      }
-    }
-
-    @keyframes particleDriftX {
-      0% {
-        transform: translateX(0);
-      }
-
-      100% {
-        transform: translateX(-15px);
-      }
-    }
-
-    @keyframes particlePulse {
-      0% {
-        opacity: 0.1;
-        transform: scale(0.9);
-      }
-
-      100% {
-        opacity: 0.3;
-        transform: scale(1.1);
-      }
-    }
-
-    @keyframes particleSpin {
-      0% {
-        transform: rotate(0deg);
-      }
-
-      100% {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* CONECTORES DE SECCIÓN (ÓRBITAS Y NEBULOSAS) */
-    .section-connector-glow {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 800px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(66, 153, 225, 0.05) 0%, rgba(247, 249, 250, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .section-line-connector {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100px;
-      height: 200px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .connector-hero-pain {
-      top: -100px;
-    }
-
-    .connector-pain-services {
-      bottom: -100px;
-    }
-
-    .connector-services-philosophy {
-      top: -100px;
-    }
-
-    /* RESPONSIVE DESIGN (CSS MEDIA QUERIES) */
-
-    /* Tablets y laptops chicas */
-    @media (max-width: 1024px) {
-      .hero-title {
-        font-size: 2.6rem;
-      }
-
-      .astronaut-container {
-        max-width: 380px;
-        /* Adaptación del contenedor grande en pantallas medianas */
-      }
-
-      .services-branches-container {
-        gap: 32px;
-      }
-
-      .philosophy-box {
-        grid-template-columns: 1fr;
-        padding: 36px;
-        gap: 24px;
-      }
-
-      .floating-particle {
-        display: none;
-        /* Se ocultan partículas en pantallas pequeñas para evitar ruidos de espacio */
-      }
-
-      .service-branch-watermark {
-        max-width: 250px;
-      }
-    }
-
-    /* Tablets (modo vertical) y móviles medianos */
-    @media (max-width: 768px) {
-      .header-menu {
-        display: flex;
-        gap: 16px;
-      }
-
-      .header-menu a {
-        font-size: 0.85rem;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        text-align: center;
-      }
-
-      .hero-content {
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .hero-subtitle {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-cta-desc {
-        justify-content: center;
-      }
-
-      .hero-illustration {
-        order: -1;
-        /* Muestra el astronauta arriba en móviles */
-      }
-
-      .astronaut-container {
-        max-width: 320px;
-      }
-
-      .pain-points-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .services-branches-container {
-        grid-template-columns: 1fr;
-        gap: 48px;
-      }
-
-      .philosophy-points {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-        gap: 16px;
-        text-align: center;
-      }
-
-      .back-to-top {
-        bottom: 20px;
-        right: 20px;
-        width: 44px;
-        height: 44px;
-      }
-    }
-
-    /* Teléfonos móviles */
-    @media (max-width: 480px) {
-      .header {
-        padding: 12px 0;
-      }
-
-      .logo {
-        font-size: 1.3rem;
-      }
-
-      .logo-icon {
-        width: 32px;
-        height: 32px;
-      }
-
-      .header-btn {
-        padding: 8px 14px;
-        font-size: 0.85rem;
-      }
-
-      .hero {
-        padding: 40px 0 60px;
-      }
-
-      .hero-title {
-        font-size: 2.1rem;
-      }
-
-      .hero-subtitle {
-        font-size: 1rem;
-      }
-
-      .btn-hero {
-        font-size: 1rem;
-        padding: 14px 28px;
-        width: 100%;
-      }
-
-      .section-title {
-        font-size: 1.8rem;
-      }
-
-      .pain-card {
-        padding: 24px;
-      }
-
-      .service-card {
-        padding: 24px;
-      }
-
-      .service-card-layout {
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      .service-card-icon {
-        width: 40px;
-        height: 40px;
-      }
-
-      .philosophy-box {
-        padding: 24px;
-      }
-
-      .philosophy-headline {
-        font-size: 1.5rem;
-      }
-    }
-
-    /* Animación de giro para el easter egg del astronauta */
-    .astronaut-spin {
-      animation: astronaut360 1.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
-    }
-
-    @keyframes astronaut360 {
-      0% {
-        transform: translateY(0) rotate(0deg);
-      }
-
-      100% {
-        transform: translateY(0) rotate(360deg);
-      }
-    }
-
-    /* ANIMACIONES PÉNDULO DE NEWTON */
-    @keyframes cradleLeftSwing {
-      0% {
-        transform: rotate(0deg);
-      }
-      25% {
-        transform: rotate(-25deg);
-      }
-      50% {
-        transform: rotate(0deg);
-      }
-      100% {
-        transform: rotate(0deg);
-      }
-    }
-
-    @keyframes cradleRightSwing {
-      0% {
-        transform: rotate(0deg);
-      }
-      50% {
-        transform: rotate(0deg);
-      }
-      75% {
-        transform: rotate(25deg);
-      }
-      100% {
-        transform: rotate(0deg);
-      }
-    }
-
-    .cradle-left {
-      transform-origin: 26px 25px;
-      animation: cradleLeftSwing 1.4s ease-in-out infinite;
-    }
-
-    .cradle-right {
-      transform-origin: 74px 25px;
-      animation: cradleRightSwing 1.4s ease-in-out infinite;
-    }
-
-    /* MODALES DE GUÍA */
-    .guide-modal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(7, 10, 19, 0.85);
-      backdrop-filter: blur(8px);
-      z-index: 1000;
-      opacity: 0;
-      visibility: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    .guide-modal.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-content {
-      background: var(--bg-card-solid);
-      border: 1px solid rgba(59, 130, 246, 0.2);
-      border-radius: 24px;
-      width: 95%;
-      max-width: 680px;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 40px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      position: relative;
-      transform: translateY(20px);
-      transition: transform 0.3s ease;
-    }
-
-    .guide-modal.active .modal-content {
-      transform: translateY(0);
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border: none;
-      color: var(--text-main);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: var(--transition-smooth);
-    }
-
-    .close-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      transform: scale(1.1);
-    }
-
-    .modal-header {
-      margin-bottom: 24px;
-    }
-
-    .modal-tag {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--color-primary);
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .modal-title {
-      font-size: 1.8rem;
-      letter-spacing: -0.5px;
-    }
-
-    .modal-body {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.6;
-    }
-
-    .modal-body h5 {
-      color: var(--text-main);
-      font-size: 1.1rem;
-      margin: 24px 0 12px;
-      font-weight: 600;
-    }
-
-    .modal-body ul, .modal-body ol {
-      margin-left: 20px;
-      margin-bottom: 16px;
-    }
-
-    .modal-body li {
-      margin-bottom: 8px;
-    }
-
-    /* Código y Configuración */
-    .code-block {
-      background: #0f131f;
-      border: 1px solid rgba(59, 130, 246, 0.1);
-      border-radius: 8px;
-      padding: 16px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 0.88rem;
-      color: #60a5fa;
-      position: relative;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .code-text {
-      word-break: break-all;
-    }
-
-    .copy-btn {
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.2);
-      color: #60a5fa;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: var(--transition-smooth);
-      font-family: var(--font-body);
-      font-weight: 600;
-      flex-shrink: 0;
-      margin-left: 10px;
-    }
-
-    .copy-btn:hover {
-      background: var(--color-primary);
-      color: #ffffff;
-    }
-
-    /* BARRA DE BÚSQUEDA REACTIVA */
-    .search-container {
-      max-width: 600px;
-      margin: 0 auto 40px;
-      position: relative;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 16px 24px 16px 48px;
-      background: rgba(20, 26, 42, 0.6);
-      border: 1px solid rgba(59, 130, 246, 0.15);
-      border-radius: 50px;
-      color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      transition: var(--transition-smooth);
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--color-primary);
-      box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
-      background: rgba(20, 26, 42, 0.8);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 18px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-      width: 18px;
-      height: 18px;
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -1586,13 +45,13 @@
   <div class="hero-space-glow"></div>
 
   <!-- PARTÍCULAS ESPACIALES FLOTANTES EN MÁRGENES (Se desactivan en tablets/móviles para mayor limpieza) -->
-  <div class="floating-particle particle-drift-y particle-pulse" style="top: 15%; left: 3%; width: 24px; height: 24px;"
+  <div class="floating-particle particle-drift-y particle-pulse particle-pos-1"
     aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" />
     </svg>
   </div>
-  <div class="floating-particle particle-spin" style="top: 25%; right: 4%; width: 32px; height: 32px;"
+  <div class="floating-particle particle-spin particle-pos-2"
     aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <circle cx="12" cy="12" r="5" />
@@ -1631,7 +90,7 @@
             <circle cx="85" cy="58" r="6" fill="var(--color-primary)" />
           </g>
         </svg>
-        <span>niuton<span style="color: var(--color-primary);">.</span></span>
+        <span>niuton<span class="dot-primary">.</span></span>
       </a>
 
       <div class="header-right">
@@ -1639,7 +98,7 @@
         <nav class="header-menu">
           <a href="#problemas">Problemas</a>
           <a href="#guias">Guías</a>
-          <a href="#filosofia">Filosofía</a>
+          <a href="#sugerencias">Sugerencias</a>
         </nav>
       </div>
     </div>
@@ -1670,7 +129,7 @@
         <div class="hero-cta-wrapper">
           <a href="#guias" class="btn btn-hero btn-pulse rocket-hover-trigger">
             <!-- Icono Péndulo de Newton Mini / o Rocket -->
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="no-shrink" aria-hidden="true">
               <path d="M12 2S8 7 8 12v5a4 4 0 0 0 8 0v-5c0-5-4-10-4-10z" />
               <path d="M9 17c-2 0-3 1-3 3" />
               <path d="M15 17c2 0 3 1 3 3" />
@@ -1790,7 +249,7 @@
   <!-- 3. SECCIÓN DE PREGUNTAS EMPÁTICAS -->
   <section class="pain-points" id="problemas">
     <!-- Conectores y Resplandores con la sección anterior (Hero) -->
-    <div class="section-connector-glow" style="top: -150px;" aria-hidden="true"></div>
+    <div class="section-connector-glow section-connector-glow-top" aria-hidden="true"></div>
     <div class="section-line-connector connector-hero-pain" aria-hidden="true">
       <svg viewBox="0 0 100 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M50 0 C60 50, 40 150, 50 200" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="6 6"
@@ -1898,7 +357,7 @@
     </div>
 
     <!-- Conectores y Resplandores con la sección siguiente (Servicios) -->
-    <div class="section-connector-glow" style="bottom: -150px;" aria-hidden="true"></div>
+    <div class="section-connector-glow section-connector-glow-bottom" aria-hidden="true"></div>
     <div class="section-line-connector connector-pain-services" aria-hidden="true">
       <svg viewBox="0 0 100 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M50 0 C40 50, 60 150, 50 200" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="6 6"
@@ -2191,11 +650,10 @@
     </div>
   </section>
 
-  <!-- 5. FILOSOFÍA DE TRANSPARENCIA -->
-  <!-- 5. FILOSOFÍA DE SOBERANÍA DIGITAL -->
-  <section class="philosophy" id="filosofia">
+  <!-- 5. BUZÓN DE SUGERENCIAS Y PREGUNTAS -->
+  <section class="philosophy" id="sugerencias">
     <!-- Conectores y Resplandores con la sección anterior (Servicios) -->
-    <div class="section-connector-glow" style="top: -150px;" aria-hidden="true"></div>
+    <div class="section-connector-glow section-connector-glow-top" aria-hidden="true"></div>
     <div class="section-line-connector connector-services-philosophy" aria-hidden="true">
       <svg viewBox="0 0 100 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M50 0 C55 60, 45 140, 50 200" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="6 6"
@@ -2208,14 +666,14 @@
       </svg>
     </div>
 
-    <!-- Partículas flotantes locales de filosofía -->
-    <div class="floating-particle particle-drift-y" style="top: 10%; left: 4%; width: 22px; height: 22px;"
+    <!-- Partículas flotantes locales -->
+    <div class="floating-particle particle-drift-y particle-pos-3"
       aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 1-9-9Z" />
       </svg>
     </div>
-    <div class="floating-particle particle-drift-x" style="top: 80%; right: 4%; width: 18px; height: 18px;"
+    <div class="floating-particle particle-drift-x particle-pos-4"
       aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" />
@@ -2227,52 +685,28 @@
         <div class="philosophy-glow"></div>
         <div>
           <div class="philosophy-badge">
-            <!-- Icono de planetita -->
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M2 12h20" />
+            <!-- Icono de buzón/mensaje cifrado -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
-            Código de Conducta
+            Buzón Cifrado
           </div>
-          <h2 class="philosophy-headline">Nuestra Filosofía:<br>Soberanía Digital</h2>
+          <h2 class="philosophy-headline">¿Tenés dudas o<br>alguna sugerencia?</h2>
         </div>
 
         <div class="philosophy-content">
           <p class="philosophy-text">
-            Creemos en el software libre y la autogestión de la infraestructura. No necesitás ser un experto de seguridad
-            para tomar el control de tus dispositivos y resguardar tu privacidad frente al rastreo masivo corporativo.
+            ¿Tenés una guía en mente? ¿Tenés dudas? ¿Necesitás más info? Dejanos tu sugerencia o consulta de forma 100% segura y privada.
           </p>
-          <ul class="philosophy-points">
-            <li class="philosophy-item">
-              <!-- Check icon -->
-              <svg class="philosophy-item-check" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
+
+          <div class="mt-24">
+            <button id="cryptpad-link-btn" class="btn btn-primary btn-cryptpad rocket-hover-trigger">
+              <span>Ir a formulario anónimo</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-arrow-rotate">
+                <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
-              <span>Explicaciones sin tecnicismos complejos</span>
-            </li>
-            <li class="philosophy-item">
-              <svg class="philosophy-item-check" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>Enfoque 100% en autohospedaje (Self-Hosted)</span>
-            </li>
-            <li class="philosophy-item">
-              <svg class="philosophy-item-check" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>Prioridad en herramientas de código abierto</span>
-            </li>
-            <li class="philosophy-item">
-              <svg class="philosophy-item-check" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>Seguridad y cifrado de conocimiento cero</span>
-            </li>
-          </ul>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -2320,13 +754,13 @@
               <circle cx="85" cy="58" r="7" fill="var(--color-primary)" />
             </g>
           </svg>
-          <span>&copy; 2026 niuton<span style="color: var(--color-primary);">.</span> ciberseguridad y take out. Todos los
+          <span>&copy; 2026 niuton<span class="dot-primary">.</span> ciberseguridad y take out. Todos los
             derechos reservados.</span>
         </div>
         <div class="footer-links">
           <a href="#problemas">Problemas Comunes</a>
           <a href="#guias">Guías</a>
-          <a href="#filosofia">Filosofía</a>
+          <a href="#sugerencias">Sugerencias</a>
         </div>
       </div>
 
@@ -2376,6 +810,16 @@
           <li>Bloquear todas las cookies de terceros y activar la limpieza de cookies al cerrar la pestaña.</li>
           <li>Deshabilitar WebRTC para evitar filtraciones de tu dirección IP local en redes VPN.</li>
         </ul>
+
+        <!-- Enlace al portal completo de guías estáticas -->
+        <div class="explore-more-container">
+          <a href="guias/navegacion.html" class="btn btn-primary btn-explore-more rocket-hover-trigger">
+            <span>Ver todas las guías de Navegación</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-arrow-explore">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -2403,6 +847,16 @@
           <li><strong>Permisos de Apps:</strong> Andá a Configuración > Privacidad y revocá el acceso al micrófono, cámara, ubicación y contactos a todas las aplicaciones que no los necesiten explícitamente.</li>
           <li><strong>Historial de Búsqueda:</strong> Desactivá la búsqueda en la web de la barra de inicio de Windows and Spotlight en macOS.</li>
         </ul>
+
+        <!-- Enlace al portal completo de guías estáticas -->
+        <div class="explore-more-container">
+          <a href="guias/privacidad-pc.html" class="btn btn-primary btn-explore-more rocket-hover-trigger">
+            <span>Ver todas las guías de Privacidad</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-arrow-explore">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -2437,6 +891,16 @@
           <li>Evitar usar procesadores de texto en línea propietarios que mantengan un historial detallado de autores y de versiones de tus documentos.</li>
           <li>Limpiar siempre archivos PDF o imágenes antes de publicarlos en repositorios abiertos o foros de internet.</li>
         </ul>
+
+        <!-- Enlace al portal completo de guías estáticas -->
+        <div class="explore-more-container">
+          <a href="guias/metadatos.html" class="btn btn-primary btn-explore-more rocket-hover-trigger">
+            <span>Ver todas las guías de Metadatos</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-arrow-explore">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -2466,6 +930,16 @@
           <li>Usar preferentemente cifrado <strong>WPA3-SAE</strong>.</li>
           <li>Si utilizás WPA2, asegurate de seleccionar <strong>WPA2-AES</strong> (evitá a toda costa WPA/TKIP, que es obsoleto y vulnerable).</li>
         </ul>
+
+        <!-- Enlace al portal completo de guías estáticas -->
+        <div class="explore-more-container">
+          <a href="guias/wifi.html" class="btn btn-primary btn-explore-more rocket-hover-trigger">
+            <span>Ver todas las guías de Redes</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-arrow-explore">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -2494,6 +968,16 @@
           <li><strong>Aegis Authenticator:</strong> (Android) Soporta respaldos locales cifrados.</li>
           <li><strong>2FAS:</strong> (iOS/Android) Interfaz limpia y segura.</li>
         </ul>
+
+        <!-- Enlace al portal completo de guías estáticas -->
+        <div class="explore-more-container">
+          <a href="guias/contrasenas.html" class="btn btn-primary btn-explore-more rocket-hover-trigger">
+            <span>Ver todas las guías de Accesos</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-arrow-explore">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -2522,198 +1006,48 @@
           <li><strong>F-Droid:</strong> Instalá esta tienda de aplicaciones alternativa que aloja exclusivamente aplicaciones de código abierto sin trackers comerciales.</li>
           <li><strong>Archivos APK:</strong> Evitá instalar apps modificadas o pirateadas de sitios desconocidos, ya que suelen traer troyanos de acceso remoto.</li>
         </ul>
+
+        <!-- Enlace al portal completo de guías estáticas -->
+        <div class="explore-more-container">
+          <a href="guias/celular.html" class="btn btn-primary btn-explore-more rocket-hover-trigger">
+            <span>Ver todas las guías de Celulares</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-arrow-explore">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- CONTROL DE NAVEGACIÓN Y ACCESOS CON SCRIPT JS NATIVO -->
-  <script>
-    // Control de visibilidad y acción del botón Ir Arriba (Back-To-Top)
-    const backToTopBtn = document.getElementById('back-to-top');
+  <!-- Modal de Advertencia CryptPad (Conscious Decision) -->
+  <div id="modal-cryptpad-warning" class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="modal-warning-title">
+    <div class="modal-content">
+      <button class="close-btn" aria-label="Cerrar modal">&times;</button>
+      <div class="modal-header">
+        <span class="modal-tag">Aviso de Privacidad</span>
+        <h3 id="modal-warning-title" class="modal-title">Vas a salir del entorno local seguro</h3>
+      </div>
+      <div class="modal-body">
+        <p>Al continuar, se abrirá un formulario de contacto externo alojado en <strong>CryptPad.fr</strong>.</p>
+        <p>Aunque CryptPad cifra los datos del lado del cliente y es una excelente opción de privacidad, tené en cuenta que al salir de este portal estático:</p>
+        <ul>
+          <li>Tu navegador realizará una resolución DNS externa para el dominio <code>cryptpad.fr</code>.</li>
+          <li>Tu proveedor de internet (ISP) o terceros en la red podrán ver que estás accediendo a este servicio.</li>
+          <li>Se iniciará una conexión HTTPS cifrada directa entre tu equipo y los servidores de CryptPad.</li>
+        </ul>
+        <div class="explore-more-container">
+          <a href="https://cryptpad.fr/form/#/2/form/view/0msHmztNNdeOhjid9KkA33+ZY4xItGXTwrrDPQ2Con8/" rel="noreferrer" class="btn btn-primary btn-explore-more">
+            Continuar al formulario
+          </a>
+          <button class="btn btn-secondary close-btn-action">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    let scrollTimeout;
-    window.addEventListener('scroll', () => {
-      if (!scrollTimeout) {
-        window.requestAnimationFrame(() => {
-          if (window.scrollY > window.innerHeight * 0.8) {
-            backToTopBtn.classList.add('visible');
-          } else {
-            backToTopBtn.classList.remove('visible');
-          }
-          scrollTimeout = false;
-        });
-        scrollTimeout = true;
-      }
-    }, { passive: true });
-
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    });
-
-    // Easter Egg: Doble clic/tap en el astronauta para girar 360°
-    const astroContainer = document.querySelector('.astronaut-container');
-    if (astroContainer) {
-      let isSpinning = false;
-      const triggerSpin = () => {
-        if (isSpinning) return;
-        isSpinning = true;
-        astroContainer.classList.add('astronaut-spin');
-        // Quitar clase al terminar la animación para permitir giros subsecuentes
-        setTimeout(() => {
-          astroContainer.classList.remove('astronaut-spin');
-          isSpinning = false;
-        }, 1200);
-      };
-
-      astroContainer.addEventListener('dblclick', triggerSpin);
-      // Soporte para doble toque táctil en móviles
-      let lastTap = 0;
-      astroContainer.addEventListener('touchstart', (e) => {
-        const currentTime = new Date().getTime();
-        const tapLength = currentTime - lastTap;
-        if (tapLength < 300 && tapLength > 0) {
-          triggerSpin();
-          e.preventDefault(); // Prevenir zoom por defecto
-        }
-        lastTap = currentTime;
-      });
-    }
-
-    // LÓGICA DE MODALES DE GUÍAS
-    const serviceCards = document.querySelectorAll('.service-card');
-    const modals = document.querySelectorAll('.guide-modal');
-    const closeButtons = document.querySelectorAll('.close-btn');
-
-    // Abrir modales
-    serviceCards.forEach(card => {
-      card.addEventListener('click', (e) => {
-        e.preventDefault();
-        const cardId = card.getAttribute('id');
-        const targetModal = document.getElementById('modal-' + cardId);
-        if (targetModal) {
-          targetModal.classList.add('active');
-          document.body.style.overflow = 'hidden';
-        }
-      });
-    });
-
-    // Cerrar modales (botón cerrar)
-    closeButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const activeModal = btn.closest('.guide-modal');
-        if (activeModal) {
-          activeModal.classList.remove('active');
-          document.body.style.overflow = '';
-        }
-      });
-    });
-
-    // Cerrar modales (clic fuera del contenido)
-    modals.forEach(modal => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.classList.remove('active');
-          document.body.style.overflow = '';
-        }
-      });
-    });
-
-    // Cerrar modales (tecla Escape)
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        modals.forEach(modal => {
-          if (modal.classList.contains('active')) {
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-          }
-        });
-      }
-    });
-
-    // LÓGICA DE COPIAR CÓDIGO (Con soporte de fallback para file:// y contextos inseguros)
-    const copyToClipboard = (text) => {
-      if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text);
-      } else {
-        // Fallback robusto usando textarea temporal
-        const textArea = document.createElement("textarea");
-        textArea.value = text;
-        textArea.style.position = "fixed";
-        textArea.style.opacity = "0";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        try {
-          document.execCommand('copy');
-        } catch (err) {
-          console.error('Fallback copy failed', err);
-        }
-        document.body.removeChild(textArea);
-        return Promise.resolve();
-      }
-    };
-
-    const copyBtns = document.querySelectorAll('.copy-btn');
-    copyBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation(); // Evitar navegación o activación de modales superiores
-        const codeText = btn.previousElementSibling.textContent;
-        copyToClipboard(codeText).then(() => {
-          const originalText = btn.textContent;
-          btn.textContent = '¡Copiado! ✓';
-          btn.style.background = '#10b981'; // Cambio visual temporal a verde esmeralda
-          btn.style.borderColor = '#10b981';
-          btn.style.color = '#ffffff';
-          
-          setTimeout(() => {
-            btn.textContent = originalText;
-            btn.style.background = '';
-            btn.style.borderColor = '';
-            btn.style.color = '';
-          }, 2000);
-        });
-      });
-    });
-
-    // LÓGICA DE BÚSQUEDA Y FILTRADO EN TIEMPO REAL (Insensible a mayúsculas y guiones como en "Wi-Fi" / "wifi")
-    const searchInput = document.getElementById('guide-search');
-    const branches = document.querySelectorAll('.service-branch');
-
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        // Normalizar la query quitando guiones y convirtiendo a minúsculas
-        const query = e.target.value.toLowerCase().trim().replace(/[-]/g, '');
-
-        branches.forEach(branch => {
-          const cards = branch.querySelectorAll('.service-card');
-          let visibleCardsCount = 0;
-
-          cards.forEach(card => {
-            // Normalizar títulos y descripciones quitando guiones y convirtiendo a minúsculas
-            const title = card.querySelector('.service-card-title').textContent.toLowerCase().replace(/[-]/g, '');
-            const desc = card.querySelector('.service-card-desc').textContent.toLowerCase().replace(/[-]/g, '');
-
-            if (title.includes(query) || desc.includes(query)) {
-              card.style.display = 'block';
-              visibleCardsCount++;
-            } else {
-              card.style.display = 'none';
-            }
-          });
-
-          // Si una columna se queda sin tarjetas que coincidan, ocultar la columna entera
-          if (visibleCardsCount > 0) {
-            branch.style.display = 'block';
-          } else {
-            branch.style.display = 'none';
-          }
-        });
-      });
-    }
-  </script>
+  <!-- CONTROL DE NAVEGACIÓN Y ACCESOS CON SCRIPT JS NATIVO EXTERNALIZADO -->
+  <script src="js/main.js" defer></script>
 
 </body>
 

@@ -1,0 +1,38 @@
+﻿# --- Exclusiones del Proyecto ---
+guias/
+
+# --- Basura del Sistema Operativo ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# --- Configuraciones de Editores ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# --- Logs de depuración ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Futuros assets y dependencias ---
+node_modules/
+jspm_packages/
+web_modules/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
